@@ -1,9 +1,14 @@
 accounts.txt
 *.txt
 !requirements.txt
-ultra0-report/
-.venv/
 *.png
+*.db
 __pycache__/
+*.py[cod]
 .DS_Store
+.venv/
+.runtime/
+multiline-ultra-report/
+ultra0-report/
+_env.local.bat
 platform-tools/
