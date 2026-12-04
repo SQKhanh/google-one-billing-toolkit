@@ -1,9 +1,6 @@
 @echo off
 rem ============================================================
-rem  Common environment init. Called by the other .bat files.
-rem  ASCII only on purpose: cmd.exe can corrupt UTF-8 lines while
-rem  reading a .bat under code page 65001, so all Vietnamese UI
-rem  text lives in the Python launcher instead.
+rem  Common environment init (ASCII only on purpose for cmd.exe).
 rem ============================================================
 chcp 65001 >nul
 cd /d "%~dp0"
@@ -11,10 +8,10 @@ cd /d "%~dp0"
 set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 
-rem ---- 1. reuse adb path recorded by 01 ----
+rem ---- 1. reuse adb path recorded by 00 ----
 if exist "%~dp0_env.local.bat" call "%~dp0_env.local.bat"
 
-rem ---- 2. find python (prefer local or parent .venv with frida 16.x) ----
+rem ---- 2. find python (prefer local .venv with frida 16.x) ----
 set "PYEXE="
 if exist "%~dp0.venv\Scripts\python.exe" set "PYEXE=%~dp0.venv\Scripts\python.exe"
 if not defined PYEXE if exist "%~dp0..\.venv\Scripts\python.exe" set "PYEXE=%~dp0..\.venv\Scripts\python.exe"
@@ -31,8 +28,7 @@ if not defined PYEXE if exist "C:\Python312\python.exe" set "PYEXE=C:\Python312\
 
 if not defined PYEXE (
   echo.
-  echo   [X] python.exe not found. Run 01 first - it can install Python via winget.
-  echo       Manual fix: install Python 3.12/3.13 and tick "Add python.exe to PATH".
+  echo   [X] Khong tim thay python.exe. Hay chay 00_Kiem_tra_va_sua_moi_truong.bat truoc.
   echo.
   exit /b 1
 )
@@ -56,13 +52,10 @@ if defined ADB (
   for %%D in ("%ADB%") do set "PATH=%%~dpD;%PATH%"
   "%ADB%" start-server >nul 2>&1
 ) else (
-  echo   [!] adb.exe not found. Device steps will fail - run 01 first.
+  echo   [!] Khong tim thay adb.exe. Hay chay 00_Kiem_tra_va_sua_moi_truong.bat hoac them adb vao PATH.
 )
 
-rem ---- 4. state dir ----
-if not exist "multiline-ultra-report" mkdir "multiline-ultra-report" >nul 2>&1
-
 echo   Python : %PYEXE%
-if defined ADB (echo   adb    : %ADB%) else (echo   adb    : NOT FOUND)
+if defined ADB (echo   adb    : %ADB%) else (echo   adb    : KHONG TIM THAY)
 echo   ------------------------------------------------------------
 exit /b 0

@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title Plan A - 99 Don dep
+title 99 - Don dep va Tat Frida
 fltmc >nul 2>&1
 if not errorlevel 1 goto :elevated
 echo   Dang xin quyen Admin - hay bam "Yes" neu UAC hien ra...
@@ -11,7 +11,7 @@ exit /b
 call "%~dp0_common.bat"
 if errorlevel 1 goto :fail
 
-"%PYEXE%" "%~dp0plan_a_launcher.py" --stage cleanup
+"%PYEXE%" "%~dp0pro_trials.py" --cleanup
 set "RC=%ERRORLEVEL%"
 echo.
 pause
@@ -19,7 +19,7 @@ exit /b %RC%
 
 :fail
 echo.
-echo   [X] Khoi tao moi truong that bai. Hay chay 01_Kiem_tra_va_sua_moi_truong.bat truoc.
+echo   [X] Khoi tao moi truong that bai.
 echo.
 pause
 exit /b 1
